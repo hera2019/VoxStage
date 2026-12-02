@@ -107,12 +107,17 @@ ROLE_MODELS = {
         'paths': [Path('models/role-qwen3-30b-a3b/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf')],
         # Conservative batch policy after the reported 151-unit ID mismatch.
         # Consumed by the upcoming batch adapter; not a measured accuracy guarantee.
-        'max_units': 100, 'max_context': 20480, 'recommended_gb': 32, 'minimum_memory_gb': 24},
+        # 本人 2026-12-02: 32 GB 的机器默认用 14B — a model above half the
+        # machine's memory is hard to run beside anything else; 18.6 GB of
+        # weights first count as recommended on a 48 GB machine.
+        'max_units': 100, 'max_context': 20480, 'recommended_gb': 48, 'minimum_memory_gb': 24},
 }
 DEFAULT_ROLE_MODEL = 'qwen3-14b-q4km'          # the floor a machine of 32 GB starts on; VOXSTAGE_ROLE_MODEL points at its file
 # The best model a machine can hold, of those installed, is what it starts
 # on (本人 2026-09-17: 如果电脑配置够，30B 作默认 — ai-lab 实测 22: best and
-# fastest on the public texts). A choice saved in settings overrides this.
+# fastest on the public texts; 本人 2026-12-02: "够" means the model takes at
+# most half the memory, so a 32 GB machine starts on the 14B). A choice saved
+# in settings overrides this.
 PREFERRED_ROLE_MODELS = ('qwen3-30b-a3b-instruct-2507-q4km', 'qwen3-14b-q4km', 'qwen3-4b-instruct-2507-q8')
 # When the chosen model hands in a draft of nothing, these are asked in turn
 # (the first installed): the 14B answers the author's own manuscripts where

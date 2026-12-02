@@ -59,6 +59,8 @@ Reading: the 30B-A3B (a mixture of experts, 3B active) is the best and the faste
 
 **Product behaviour settled from this**: a machine starts on the first of 30B-A3B → 14B → 4B that fits its memory and is installed; when the chosen model hands in a blank draft (fewer than half the lines placed), the 14B and then the abliterated 4B are asked once more. The two 9B models and the two abliterated large models were deleted after the measurement (the author's decision).
 
+**Changed by the author on 2 Dec 2026**: a model larger than half the machine's memory is hard to run beside anything else, so the 30B-A3B (18.6 GB) counts as fitting only from 48 GB; a 32 GB machine starts on the 14B. A rerun the same day on a newer llama.cpp, 14B against a 3-bit Qwen3.8-27B, kept the 14B as the best choice for 32 GB (AI-Lab `qwen3.8-27b-llamacpp`).
+
 ## 4. Voice: blind listening
 
 Method: the same line, the same voice, the same random seed, only the model or engine changes; the two versions are labelled 甲/乙 in random order, the key is held by the collaborating AI, and the author only says which one sounds better. The samples are small (one listener, 4–6 lines a round): enough to choose a direction, not to claim "better across the board".

@@ -61,7 +61,8 @@ def run_install(kind,root,hub=None,**kwargs):
 
 def test_recommendation_and_offline_catalog(tmp_path):
     assert recommended(16) == ['preset', 'base', 'role-abliterated']
-    assert 'role-30b-a3b' in recommended(32)
+    assert 'role-14b' in recommended(32) and 'role-30b-a3b' not in recommended(32)
+    assert 'role-30b-a3b' in recommended(48)
     assert 'preset-large' in recommended(31.9)
     assert 'role-30b-a3b' not in recommended(16)
     root=tmp_path/'not-created'

@@ -10,8 +10,8 @@ DETAILS = {
     'base-large': ('Qwen3-TTS 1.7B Base', '较大的固定声线与克隆模型。', 4.5, 16),
     'design': ('Qwen3-TTS 1.7B VoiceDesign', '用文字描述创建声线；可选。', 4.5, 16),
     'role-abliterated': ('Qwen3-4B Instruct-2507 · Q8 · huihui 微调', '轻量分角色；社区微调版。', 4.3, 8),
-    'role-14b': ('Qwen3-14B · Q4_K_M', '分角色；推荐套的备用选择。', 9.0, 16),
-    'role-30b-a3b': ('Qwen3-30B-A3B Instruct-2507 · Q4_K_M', '分角色；适合 32 GB 及以上。', 18.6, 24),
+    'role-14b': ('Qwen3-14B · Q4_K_M', '分角色；32 GB 推荐套的默认。', 9.0, 16),
+    'role-30b-a3b': ('Qwen3-30B-A3B Instruct-2507 · Q4_K_M', '分角色；适合 48 GB 及以上。', 18.6, 24),
     'asr': ('Whisper large-v3-turbo · Q5', '检查合成文字；还需要本地识别程序。', 0.6, 8),
 }
 ROLE_IDS = {'role-abliterated': 'qwen3-4b-instruct-2507-abliterated-q8',
@@ -26,8 +26,12 @@ CATALOG['asr'] = dict(folder='asr', repo=setup_asr.REPO, revision=setup_asr.REVI
 
 
 def recommended(gb):
+    # 本人 2026-12-02: a model above half the memory is hard to run, so the
+    # 32 GB set takes the 14B (9 GB) and the 30B (18.6 GB) waits for 48 GB.
     minimum = ['preset', 'base', 'role-abliterated']
-    return minimum + ['preset-large', 'base-large', 'role-30b-a3b'] if gb >= 31.5 else minimum
+    if gb < 31.5:
+        return minimum
+    return minimum + ['preset-large', 'base-large', 'role-14b'] + (['role-30b-a3b'] if gb >= 47.5 else [])
 
 
 def signatures(folder, spec):
